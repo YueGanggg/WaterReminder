@@ -1,0 +1,310 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 自定义基础样式 */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, -apple-system,
+      sans-serif;
+    background: transparent;
+    color: #1f2937;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+  }
+}
+
+/* 隐藏所有页面的滚动条，但保留滚动功能 */
+::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE or Edge */
+}
+
+/* 进度环渐变定义 */
+.progress-gradient {
+  stroke: url(#progressGradient);
+}
+
+/* 水波纹动画 */
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.ripple-effect {
+  animation: ripple 0.6s ease-out;
+}
+
+/* 底部导航激活指示器 */
+.nav-active {
+  position: relative;
+}
+
+.nav-active::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 3px;
+  background: #3b82f6;
+  border-radius: 2px;
+}
+
+/* ===== 自定义标题栏（无边框窗口） ===== */
+.titlebar {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  -webkit-app-region: drag;
+  flex-shrink: 0;
+  padding-left: 12px;
+  user-select: none;
+  z-index: 50;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.titlebar-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.titlebar-controls {
+  display: flex;
+  height: 100%;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-btn {
+  width: 40px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.titlebar-btn:hover {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.titlebar-btn-pin {
+  color: #94a3b8;
+}
+
+.titlebar-btn-pin:hover {
+  background: #dbeafe;
+  color: #3b82f6;
+}
+
+.titlebar-btn-close:hover {
+  background: #ef4444;
+  color: white;
+}
+
+/* ===== 迷你挂件模式 ===== */
+.mini-widget-container {
+  --ring-track-color: rgba(255, 255, 255, 0.15);
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+  user-select: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  -webkit-app-region: drag;
+  transition: background 0.3s ease, border-color 0.3s ease;
+  border-radius: 12px;
+  border: 1px solid transparent;
+}
+
+.mini-widget-container.focused {
+  background: rgba(255, 255, 255, 0.85);
+  --ring-track-color: rgba(0, 0, 0, 0.1);
+  border-color: #e2e8f0;
+}
+
+.mini-widget-container.focused .mini-water-btn {
+  opacity: 1;
+}
+
+/* 呼吸灯提醒动画 */
+@keyframes breathingGlow {
+  0%,
+  100% {
+    background: rgba(0, 0, 0, 0.6);
+    box-shadow: inset 0 0 0px rgba(239, 68, 68, 0);
+  }
+  50% {
+    background: rgba(239, 68, 68, 0.5); /* 醒目的红色半透明 */
+    box-shadow: inset 0 0 30px rgba(239, 68, 68, 0.8);
+  }
+}
+
+.mini-breathing {
+  animation: breathingGlow 1.5s ease-in-out infinite; /* 加快呼吸频率使提醒更紧迫 */
+}
+
+/* 久坐提醒呼吸灯 — 绿色主题，节奏稍慢表示舒缓提示 */
+@keyframes sedentaryBreathingGlow {
+  0%,
+  100% {
+    background: rgba(0, 0, 0, 0.6);
+    box-shadow: inset 0 0 0px rgba(34, 197, 94, 0);
+  }
+  50% {
+    background: rgba(34, 197, 94, 0.5);
+    box-shadow: inset 0 0 30px rgba(34, 197, 94, 0.8);
+  }
+}
+
+.mini-sedentary-breathing {
+  animation: sedentaryBreathingGlow 2s ease-in-out infinite;
+}
+
+.mini-unpin-btn {
+  -webkit-app-region: no-drag;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  opacity: 0.3;
+  transition: all 0.25s ease;
+  z-index: 10;
+}
+
+.mini-unpin-btn:hover {
+  opacity: 1;
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+/* 迷你模式进度环包裹 */
+.mini-ring-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: min(2vh, 4px) 0 min(2vh, 4px) 0;
+  flex-shrink: 0;
+}
+
+/* 迷你模式按钮区域 */
+.mini-buttons {
+  display: flex;
+  gap: max(4px, 2vw);
+  padding: 0 max(8px, 4vw);
+  width: 100%;
+}
+
+.mini-water-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: min(4px, 1vh) 0;
+  border-radius: 12px;
+  border: var(--btn-border, 1px solid transparent);
+  color: var(--btn-color, white);
+  cursor: pointer;
+  transition: opacity 0.3s ease,
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  -webkit-app-region: no-drag;
+  opacity: 0.5;
+}
+
+.mini-widget-container.focused .mini-water-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 4px 14px var(--btn-shadow);
+  z-index: 2;
+}
+
+.mini-widget-container.focused .mini-water-btn:active {
+  transform: scale(0.92);
+}
+
+.mini-btn-amount {
+  font-size: clamp(12px, 4vw, 15px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.mini-btn-unit {
+  font-size: clamp(9px, 3vw, 10px);
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+/* 环形图自适应字体 */
+.ring-container {
+  container-type: inline-size;
+}
+
+.ring-icon {
+  width: clamp(14px, 12cqw, 30px);
+  height: clamp(14px, 12cqw, 30px);
+}
+
+.ring-amount {
+  font-size: clamp(14px, 16cqw, 33px);
+  line-height: 1.2;
+}
+
+.ring-percent {
+  font-size: clamp(10px, 8cqw, 15px);
+}
